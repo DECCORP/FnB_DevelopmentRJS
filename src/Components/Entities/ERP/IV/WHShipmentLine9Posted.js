@@ -1,0 +1,406 @@
+import { useState, useEffect } from "react";
+import AccessData from '../../../../AccessData/AccessData';
+import Pagination from "../../../Views/Pagination/Pagination";
+import { Loading } from "../../../Common";
+import InputSearchList from "../../../Views/RowInput/InputSearchList";
+import { TableAutomatic } from "../../../Common/TableAutomatic";
+
+export default function WHShipmentLine9Posted(props) {
+    // const nagative = useNavigate(); 
+    //const codemenu =  useState(props.codemenu);   
+    const [idsql] = useState(props.data.tb[0].id);
+    const [pwsql] = useState(props.data.tb[0].pw);
+    //const [userID] = useState(props.data.tb[0].UserID);
+    //const [UserRoles] = useState(props.data.UserRoles);
+    //const [MenuRoles, setMenuRoles] = useState([]);
+    const [PageRecord] = useState(props.data.tb[0].PageRecord);
+    //const [userPWD] = useState(props.data.tb[0].MasterTable9);
+    // const [FolderUploaded] = useState(props.data.tb[0].FolderUploaded);
+    // const [URLDownload] = useState(props.data.tb[0].URLDownload);
+    // const [URLUploadFile] = useState(props.data.tb[0].PathFTPUpload);
+    // const [PathFTPUpload] = useState(props.data.tb[0].PathFTPUpload);
+    // const [URLUploadMultiFile] = useState(props.data.tb[0].URLUploadMultiFile);
+    // const [ServiceRespCtrFilter] = useState(props.data.tb[0].PathFTPUpload);
+    // const [DefaultTicket] = useState(props.data.tb[0].DefaultTicket);
+    // const [TicketFileUpload] = useState(props.data.tb[0].TicketFileUpload);
+    // const [Employee] = useState(props.data.tb[0].EmployeeNo);
+    // const [srcOrder] = useState(props.data.tb[0].SourceCode);
+    // const [resOrder] = useState(props.data.tb[0].ResponsibilityCenter);
+    // const [userRole] = useState(props.data.tb[0].UserID+ "|" + props.data.tb[0].Role);
+    // const [Adminstrator] = useState(props.data.tb[0].Adminstrator);
+    // const [sessionlog] = useState(props.data.tb[0].sessionlog);
+    // const [SRT] = useState(props.data.tb[0].SystemRequestTime);
+    // const [SRL] = useState(props.data.tb[0].SystemRequestLogin);
+    // const [URLAPI] = useState(AccessData.getURLAPI());
+    // const [locationOrder] = useState(props.data.tb[0].LocationCode);
+    // const [employeeName] = useState(props.data.tb[0].empName);
+    // const [PathCopyFrom] = useState(props.data.tb[0].MobilePathCopyFrom);
+    // const [PathCopyTo] = useState(props.data.tb[0].MobilePathCopyTo);
+    // const [PathUpload] = useState(props.data.tb[0].MobilePathUpload);
+    // const [PathExport] = useState(props.data.tb[0].MobilePathExport);
+    const [type] = useState(props.type);
+    //console.log(type);
+    //const [title] = useState(props.title);
+    //const [params] = useState(props.params);
+    const [header, setHeader] = useState(props.header);
+
+    // const [showModal, setShowModal] = useState(false);
+    // const [typeModal, setTypeModal] = useState('');
+    // const [typeWModal, setTypeWModal] = useState('');
+    // const [titleModal, setTitleModal] = useState('');
+    // const [contentModal, setContentModal] = useState('');
+    // const [itemModal, setItemModal] = useState('');
+
+    // const OpenModal = (type,title,content,typeW,item) =>{
+    //     setShowModal(true);
+    //     setTypeModal(type);
+    //     setTitleModal(title);
+    //     setContentModal(content);
+    //     setTypeWModal(typeW.toLowerCase());
+    //     setItemModal(item);
+    // }
+    // const CloseModal = () =>{
+    //     setShowModal(false);
+    //     setTypeModal('');
+    //     setTitleModal('');
+    //     setContentModal('');
+    //     setTypeWModal('');
+    // }
+    // const ReturnModal = () =>{
+    //     if(typeModal===0){
+    //         return(
+    //             <div className="modaldiv3">
+    //                 <div className={`headerModal ${typeWModal === 'e' ? ("bg-[#ff0000]") : (typeWModal === 'w' ? ("bg-[#fab237]") : (typeWModal === 's' ? ("bg-[#02ad24]") : (typeWModal === 'b' ? ("bg-[#4b91d8]") : (null))))}`}>
+    //                     <h3 className={`text-lg font-bold ${typeWModal !== '' ? ("text-[#fff]") : (null)}`}>{titleModal}</h3>
+    //                     <button className="btnCloseModal"
+    //                         onClick={() => {CloseModal();}}><GrClose size={18} color={typeWModal !== '' ? ("#fff") : ("#787878")} />
+    //                     </button>
+    //                 </div>
+    //                 <div className="bodyModal0">
+    //                     <p className="leading-relaxed text-wrap">
+    //                         {contentModal}
+    //                     </p>
+    //                 </div>
+    //                 <div className="footerModal0">
+    //                     <button className="text-red-500 background-transparent font-bold uppercase px-6 py-2 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+    //                         type="button" onClick={() => CloseModal()}>
+    //                         Close
+    //                     </button>
+    //                     {/* <button className="bg-emerald-500 text-white active:bg-emerald-600 font-bold uppercase text-sm px-4 py-2 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+    //                         type="button" onClick={() => setShowModal(false)}>
+    //                         Save Changes
+    //                     </button> */}
+    //                 </div>
+    //             </div>
+    //         );
+    //     }
+    //     // else if(typeModal===111){
+    //     //     return(
+    //     //         <div className="modaldiv3">
+    //     //             <div className={`headerModal ${typeWModal === 'e' ? ("bg-[#ff0000]") : (typeWModal === 'w' ? ("bg-[#fab237]") : (typeWModal === 's' ? ("bg-[#02ad24]") : (typeWModal === 'b' ? ("bg-[#4b91d8]") : (null))))}`}>
+    //     //                 <h3 className={`text-lg font-bold ${typeWModal !== '' ? ("text-[#fff]") : (null)}`}>{titleModal}</h3>
+    //     //                 <button className="btnCloseModal"
+    //     //                     onClick={() => {CloseModal();}}><GrClose size={18} color={typeWModal !== '' ? ("#fff") : ("#787878")} />
+    //     //                 </button>
+    //     //             </div>
+    //     //             <div className="relative flex min-h-12 max-h-[calc(100vh-80px)] overflow-x-auto pb-2 items-center flex-wrap px-1 w-[calc(100vw-20px)]"> 
+    //     //                 <IVShowBufferItemQuantity type={0} {...props} data={props.data} codemenu={props.codemenu} header={itemModal} Doctype={1} 
+    //     //                     params={{ItemNo:itemModal.ItemNo,ResponsibilityCenter:itemModal.ResponsibilityCenter,SourceCode:itemModal.SourceCode,LocationCode:itemModal.LocationCode
+    //     //                         ,LotNo:itemModal.LotNo,VariantCode:itemModal.VariantCode,UOMName:itemModal.UOMName,QtyperUnitofMeasure:itemModal.QtyperUnitofMeasure
+    //     //                     }} />
+    //     //             </div>
+    //     //         </div>
+    //     //     );
+    //     // }
+        
+    //     // else if(typeModal===500){//Form filter
+    //     //     return(
+    //     //         <div className="modaldiv3">
+    //     //             <div className={`headerModal ${typeWModal === 'e' ? ("bg-[#ff0000]") : (typeWModal === 'w' ? ("bg-[#fab237]") : (typeWModal === 's' ? ("bg-[#02ad24]") : (typeWModal === 'b' ? ("bg-[#4b91d8]") : (null))))}`}>
+    //     //                 <h3 className={`text-lg font-bold ${typeWModal !== '' ? ("text-[#fff]") : (null)}`}>{titleModal}</h3>
+    //     //                 <button className="btnCloseModal"
+    //     //                     onClick={() => {CloseModal();ResetValueColumn();}}><GrClose size={18} color={typeWModal !== '' ? ("#fff") : ("#787878")} />
+    //     //                 </button>
+    //     //             </div>
+    //     //             <div className="bodyModal2 flex flexjustify-center items-center  max-w-2xl md:w-screen flex-wrap">
+                        
+    //     //             </div>
+    //     //             <div className="footerModal">
+    //     //                 <button className="flex bg-[#3a94e3] text-white hover:bg-[#0909d6] font-semibold text-sm px-4 py-2 rounded shadow hover:shadow-lg outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+    //     //                     type="button" onClick={() => {setShowModal(false);GetListDef(1);}}>
+    //     //                     <BsSearch size={16} color='#fff' className='mr-1'/>
+    //     //                     Tìm kiếm
+    //     //                 </button>
+    //     //             </div>
+    //     //         </div>
+    //     //     );
+    //     // }
+    // }
+    // const [showNotic, setShowNotic] = useState(false);
+    // const [typeNotic, setTypeNotic] = useState(0);
+    // const [typeWNotic, setTypeWNotic] = useState('');
+    // const [titleNotic, setTitleNotic] = useState('');
+    // const [contentNotic, setContentNotic] = useState('');
+    // const OpenNotic = (type,title,content,typeW,item) =>{
+    //     setShowNotic(true);
+    //     setTypeNotic(type);
+    //     setTitleNotic(title);
+    //     setContentNotic(content);
+    //     setTypeWNotic(typeW.toLowerCase());
+    // }
+    // const CloseNotic = () =>{
+    //     setShowNotic(false);
+    //     setTypeNotic(0);
+    //     setTitleNotic('');
+    //     setContentNotic('');
+    //     setTypeWNotic('');
+    // }
+    // const ReturnNotic = () => {
+    //     if (typeNotic === 0 || typeNotic === 1) {
+    //         return (
+    //             <div className="modaldiv3">
+    //                 <div className={`headerModal ${typeWNotic === 'e' ? ("bg-[#ff0000]") : (typeWNotic === 'w' ? ("bg-[#fab237]") : (typeWNotic === 's' ? ("bg-[#02ad24]") : (null)))}`}>
+    //                     <h3 className={`text-lg max-[700px]:text-sm font-bold ${typeWNotic !== '' ? ("text-[#fff]") : (null)}`}>{titleNotic}</h3>
+    //                     {typeNotic === 1 ? (
+    //                         <button className="btnCloseModal"
+    //                             onClick={() => { CloseNotic(); props.HandlerWorkingLine(0); }}> <GrClose size={18} color={typeNotic !== '' ? ("#fff") : ("#787878")} />
+    //                         </button>
+    //                     ) : (
+    //                         <button className="btnCloseModal"
+    //                             onClick={() => CloseNotic()}> <GrClose size={18} color={typeNotic !== '' ? ("#fff") : ("#787878")} />
+    //                         </button>
+    //                     )}
+    //                 </div>
+    //                 <div className="bodyModal">
+    //                     <p className="leading-relaxed text-wrap">
+    //                         {contentNotic}
+    //                     </p>
+    //                 </div>
+    //                 <div className="footerModal">
+    //                     {typeNotic === 1 ? (
+    //                         <button className="text-red-500 background-transparent font-bold uppercase px-2 py-2 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+    //                             type="button" onClick={() => { CloseNotic(); props.HandlerWorkingLine(0); }}>
+    //                             Close
+    //                         </button>
+    //                     ) : (
+    //                         <button className="text-red-500 background-transparent font-bold uppercase px-2 py-2 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+    //                             type="button" onClick={() => CloseNotic()}>
+    //                             Close
+    //                         </button>
+    //                     )}
+
+    //                 </div>
+    //             </div>
+    //         );
+    //     }
+    // }
+    const HandlerPagination = (p,itemlist,type) => {
+        if(type===0){
+            NextPreviousList(p);
+        } 
+    }
+    // const ResetValueColumn = () => { 
+       
+    //     setItemSelect([]);
+    // }
+    const [ffDocumentType] = useState(9);
+    const [loading, setLoading] = useState(false);
+    const [listDef, setListDef] = useState([]);
+    const [listDefFilter, setListDefFilter] = useState([]);
+    const [PageF, setPageF] = useState(1);    
+    const [frRecord, setFrRecord] = useState(0);
+    const [toRecord, setToRecord] = useState(0);
+    const [ListRecord, setListRecord] = useState(0);
+    //const [textSearch, setTextSearch] = useState('');
+    const [itemSelect, setItemSelect] = useState([]); 
+    //const [sumC, setSumC] = useState(null);
+    const GetListDef = async (p) =>{
+        setLoading(true);
+        setListDef([]);
+        setListDefFilter([]);
+        //setTextSearch('');
+        let n = AccessData.IsDBNULL(header.DocumentNo,"");
+        if(n===""){            
+            n = AccessData.IsDBNULL(header.No,"");
+        }
+        //let typegroupby = ",.[Location Code],.[Source Code],.[Responsibility Center],.[Lot No_],.[Variant Code]";
+        //let sqlBuff = await AccessData.ReturnSQLTableQuantityInOrder(idsql,pwsql,1,typegroupby,"","","","","","","","",0,0,"",0);//Không loại trừ đơn hiện tại để Sum và group by
+        let strSQL = `SELECT a.[Journal Template Name] JournalTemplateName,a.[Journal Batch Name] JournalBatchName,a.[Line No_] [LineNo],a.[Item No_] ItemNo,a.[Variant Code] VariantCode,
+        a.[Posting Date] PostingDate,a.[Document Type] DocumentType,a.[Source No_] SourceNo,a.[Document No_] DocumentNo,a.[Description],a.[Location Code] LocationCode,
+        a.[Inventory Posting Group] InventoryPostingGroup,a.[Currency Code] CurrencyCode,a.[Quantity] Quantity,a.[Invoiced Quantity] InvoicedQuantity,a.[Unit Amount] UnitAmount,
+        a.[Unit Cost] UnitCost,a.[Unit Cost (LCY)] UnitCostLCY,a.[Amount] Amount,a.[Amount (LCY)] AmountLCY,a.[Discount Amount] DiscountAmount,a.[Source Code] SourceCode,
+        a.[Expiration Date] ExpirationDate,a.[Responsibility Center] ResponsibilityCenter,a.[Gen_ Prod_ Posting Group] GenProdPostingGroup,a.[Document Date] DocumentDate,
+        a.[External Document No_] ExternalDocumentNo,a.[Posting No_ Series] PostingNoSeries,a.[Qty_ per Unit of Measure] QtyperUnitofMeasure,a.[Unit of Measure Code] UnitofMeasureCode,
+        a.[Cross-Reference No_] CrossReferenceNo,a.[Originally Ordered No_] OriginallyOrderedNo,a.[Item Category Code] ItemCategoryCode,a.[Nonstock],
+        a.[Purchasing Code] PurchasingCode,a.[Order Date] OrderDate,a.[Type],a.[No_] No,a.[Output Quantity] OutputQuantity,a.[Scrap Quantity] ScrapQuantity,
+        a.[Output Quantity (Base)] OutputQuantityBase,a.[Scrap Quantity (Base)] ScrapQuantityBase,a.[Status] Status,a.[Lot No_] LotNo,a.[Overhead Rate] OverheadRate, 
+        a.[VAT Base Amount] VATBaseAmount,a.[VAT Amount] VATAmount,a.[Line Discount %] LineDiscountPer,a.[Tax %] TaxPer,a.[Tax Base Amount] TaxBaseAmount,a.[Tax Amount] TaxAmount,
+        a.[VAT %] VATPer,a.[Description 2] Description2,a.[VAT Prod_ Posting Group] VATProdPostingGroup,a.[VAT Bus_ Posting Group] VATBusPostingGroup,a.[Currency Factor] CurrencyFactor,
+        a.[User ID] UserID,a.[Gen_ Bus_ Posting Group] GenBusPostingGroup,a.[Login ID] LoginID,a.[System Date] SystemDate,a.[RowID],a.[Job No_] JobNo,i.[Name] [ItemName],u.[Description] UOMName
+        FROM [Item Journal Line Posted] a LEFT JOIN [Item] i ON a.[Item No_]=i.[No_] LEFT JOIN [Unit of Measure] u ON a.[Unit of Measure Code]=u.[Code] 
+        WHERE a.[Document No_] =N'${n}' AND a.[Document Type] = ${ffDocumentType}
+        ORDER BY a.[RowID] `;
+        //console.log(strSQL);
+        let h = await AccessData.GetDataTable(idsql,pwsql,strSQL);      
+        if(h){
+            let list = h.value[0]; 
+            if(list){
+                let fp = 0;
+                if (p <= 1) { fp = 0; setPageF(1); } else { fp = p - 1; setPageF(p); }
+                let list2 = list.filter((item, i) => (i >= fp * PageRecord && i < PageRecord * p));
+                setListDef(list);
+                setListDefFilter(list2);
+                setListRecord(list.length);
+                setFrRecord(parseInt((fp * PageRecord) + 1));
+                let tr = parseInt(PageRecord * p);
+                if (tr > list.length) { tr = list.length; }
+                setToRecord(tr);
+                // let res = ({ Sum1: [],Sum2:[] }); 
+                // let s1 = 0;
+                // let s2 = 0;
+                // for (let i = 0; i < list.length; i++) {
+                //     let item = list[i];
+                //     s1 += parseInt(AccessData.IsDBNULL(item.Quantity, 0));
+                //     //UserCI += parseInt(AccessData.IsDBNULL(item.COUNTCI, 0));
+                // }
+                // if (s1 !== 0) { res.Sum1.push(AccessData.FormatCurrency(s1, 2, ',')); }else{ res.Sum1.push(''); } 
+                // if (s2 !== 0) { res.Sum2.push(AccessData.FormatCurrency(s2, 2, ',')); }else{ res.Sum2.push(''); }   
+                // setSumC(res);
+            }            
+        }
+        setLoading(false);        
+    }
+    const NextPreviousList = (p) =>{
+        setLoading(true);
+        setListDefFilter([]); 
+        let fp = p - 1;
+        if(PageRecord * p > listDef.length){
+            fp = Math.ceil((listDef.length/PageRecord))-1;
+            p=listDef.length/PageRecord;
+        }        
+        if(fp<0){
+            fp = 0;
+            p = 1;
+        }
+        setPageF(p);
+        let list2 = listDef.filter((item, i) => (i >= fp * PageRecord && i < PageRecord * p));
+        setListDefFilter(list2);
+        setFrRecord(parseInt((fp * PageRecord) + 1));
+        let tr = parseInt(PageRecord * p);
+        if (tr > listDef.length) { tr = listDef.length; }
+        setToRecord(tr);    
+        setLoading(false); 
+    }
+    
+    const ClickRow = async (item) =>{
+        //if(Tabview==="g"){
+            if(itemSelect===item){
+                setItemSelect([]);
+            }else{
+                setItemSelect(item);
+            }
+        //}
+    }
+
+
+    useEffect(() => {
+        (async () => {
+            await GetListDef(1);  
+            setHeader(props.header);        
+            // let t = AccessData.CheckRolesUser(props.data.UserRoles, props.codemenu);
+            // setMenuRoles(t[0]);
+        })();
+    }, []);
+
+    return (
+        type === 0 ? (
+            <div className={`flex flex-wrap w-full py-1 px-1`}>
+                <div className='flex flex-wrap w-full bg-[#fff] overflow-x-hidden py-1'>
+                    <div className="flex flex-wrap w-full items-center">
+                        {/* <Button type={0} {...props} item={null} hide={false} title={"Reload dữ liệu"} HandleButtonClick={RollBackMainPage} params={{bgstyle1:"bg-blue-800 hover:bg-blue-700",wh:""}}
+                            icon={<BsArrowClockwise size={18} color='#fff' />}/>
+                        {((parseInt(MenuRoles.All) === 1 || parseInt(MenuRoles.Add) === 1) && parseInt(header.Status) < 2) ? (
+                            <Button type={0} {...props} item={null} hide={false} title={"Thêm mới dữ liệu"} HandleButtonClick={OpenModalAdd} params={{bgstyle1:"bg-green-600 hover:bg-green-400",wh:""}}
+                            icon={<FaPlus size={18} color='#fff'/>}/>
+                        ) : (null)}
+                        {parseInt(itemSelect.RowID) > 0 && parseInt(header.Status) < 2 && parseInt(header.Open) === 0 && (parseInt(MenuRoles.All) === 1 || parseInt(MenuRoles.Edit) === 1) ? (
+                           <Button type={2} {...props} item={itemSelect} hide={false} HandleButtonClick={OpenModalEdit} params={{}}/>
+                        ) : (null)}
+                        {parseInt(itemSelect.RowID) > 0 && parseInt(itemSelect.Position) !== 5 && parseInt(header.Status) < 2 && (parseInt(MenuRoles.All) === 1 || parseInt(MenuRoles.Delete) === 1) ? (
+                            <Button type={3} {...props} item={itemSelect} hide={false} HandleButtonClick={OpenModalDelete} params={{}}/>
+                        ) : (null)} */}
+                        <div className='flex ml-auto flex-row flex-wrap'>
+                            {/* <label className='colnowrap text-xs max-[600px]:text-[10px] text-red-600 content-center min-[600px]:pr-3'>
+                                {"**(B): Tổng số lượng tất cả chứng từ, bao gồm phiếu đang xử lý."}</label> */}
+                            {/* <div className='divSearchH'>
+                                <input type="text" id="txtsearch" value={textSearch} onChange={(e) => { searchListDef(e.target.value) }} className="h-7 text-[#000] block flex-1 min-w-0 w-full text-[13px] outline-0" placeholder="Search here..." />
+                            </div> */}
+                            <InputSearchList type={0} listDef={listDef} setListDefFilter={setListDefFilter} PageF={PageF}
+                setListRecord={setListRecord} setFrRecord={setFrRecord} PageRecord={PageRecord} setToRecord={setToRecord} setLoading={setLoading}/>
+                            {/*<div className='divbtnFilterH bg-[#fff]' title='Lọc dữ liệu' onClick={() => { OpenModal(500, "Lọc dữ liệu", "Lọc dữ liệu", '', null); }}>
+                                <TfiFilter size={16} color='#000' />
+                            </div> */}
+                        </div>
+                    </div>
+                    <div className='h-[300px] max-[500px]:h-[200px] w-screen overflow-auto my-1'>
+                        <TableAutomatic
+                            List={listDef}
+                            ListFilter={listDefFilter}
+                            ClickRow={ClickRow}
+                            RowSelect={itemSelect}
+                            ColumnKey={"RowID"}
+                            SumColumn={true}
+                            indexCol={false}
+                            FixColumn={0}
+                            ArrayColumn={{
+                                Title: ['Mã','Tên, quy cách','ĐVT','Số lượng','Số lô','Hạn sử dụng','Mã NCC','Kho hàng hóa'],
+                                Column: ['ItemNo','ItemName','UOMName','Quantity','LotNo','ExpirationDate','VariantCode','LocationCode'],
+                                ColumnType: ['','','','n|2','','d','',''],
+                                ColumnClass: ['','','','bg2Light2 font-bold','','','',''],
+                                ColumnFormat: ['','','','','','','',''],
+                                ReturnSumColumn: ['','','','Quantity','','','',''],
+                                ColumnLookup: [],
+                                ListLookup: []
+                            }}
+                            ArrayStyleRow={{
+                                Column: ['>'+header.Status,'>'+header.Status,'>'+header.Status,'>'+header.Status,'>'+header.Status,'>'+header.Status,'>'+header.Status,'>'+header.Status,'>'+header.Status,'>'+header.Status,'>'+header.Status],
+                                Logic: ['=','=','=','=','=','=','=','=','=','=','='],
+                                ValueLogic: [2,3,4,5,6,7,8,9,104,404,100],
+                                Style: ['trSt2','trSt2','trSt2','trSt100','trSt2','trSt2','trSt2','trSt2','trDeleted','trDeleted','trSt100']
+                            }}
+                        />  
+                    </div>
+                    <div className="flex flex-wrap w-full items-center">
+                        <div className='flex ml-auto flex-row flex-wrap'>
+                            <Pagination type={0} HandlerPagination={HandlerPagination} listpage={{ Listtype: 0, List: listDef, ListRecord: ListRecord, frRecord: frRecord, toRecord: toRecord, PageF: PageF }} params={{ bgstyle1: "", bgstyle2: "", bgstyle3: "", bgstyle4: "" }} />
+                        </div>
+                    </div>
+                </div>
+                {/* {showModal === true && loading === false ? (
+                <>
+                    <div className="modal py-2" id="md1">
+                        <div className="modaldiv2">
+                            {ReturnModal()}
+                        </div>
+                    </div>
+                    <div className="opacity-30 fixed inset-0 z-40 bg-black"></div>
+                </>
+                ) : (null)} */}
+                {/* {showNotic === true && loading === false ? (
+                    <>
+                        <div className="modal" id="md2">
+                            <div className="modaldiv2">
+                                {ReturnNotic()}
+                            </div>
+                        </div>
+                        <div className="opacity-80 fixed inset-0 z-40 bg-black"></div>
+                    </>
+                ) : (null)} */}
+                {loading === true ? (
+                                       <Loading />
+
+                ) : (null)}
+            </div>
+        ) : (<></>)
+    )
+}

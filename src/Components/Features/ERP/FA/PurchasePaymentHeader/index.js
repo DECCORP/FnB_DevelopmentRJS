@@ -1,0 +1,4 @@
+import PurchasePaymentHeaderUpdateRow from "./PurchasePaymentHeaderUpdateRow";
+import PurchasePaymentHeaderAddNewRow from "./PurchasePaymentHeaderAddNewRow";
+import PurchasePaymentHeaderDeleteRow from "./PurchasePaymentHeaderDeleteRow";
+export{PurchasePaymentHeaderUpdateRow,PurchasePaymentHeaderAddNewRow,PurchasePaymentHeaderDeleteRow}

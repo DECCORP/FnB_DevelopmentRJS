@@ -1,0 +1,502 @@
+/* body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+} */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide scrollbar for Webkit-based browsers (Chrome, Safari) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@layer base {
+  h1 {
+    @apply text-xl font-medium capitalize;
+  }
+  p {
+    @apply text-sm whitespace-pre;
+  }
+  text {
+    @apply text-sm whitespace-pre;
+  }
+  label {
+    @apply text-sm whitespace-pre;
+  }
+  div {
+    @apply text-sm whitespace-pre;
+  }
+  body {
+    /* @apply bg-[#f1f1f1]; f2fbf6 ; f1f5f6*/
+    @apply bg-[#ebf5ff];
+  }
+  a {
+    @apply cursor-pointer;
+  }
+  thead {
+    @apply bg-[#edf6ff] hover:bg-[#edf6ff];
+  }
+  table {
+    @apply border-separate border-spacing-0;
+  }
+  thead > tr {
+    @apply hover:bg-[#edf6ff];
+  }
+  th{
+    @apply px-1 py-1 max-[699px]:py-1 border-y border-l border-[#b4c2d9] border-solid text-left text-[13px] max-[699px]:text-[13px] truncate;
+  }
+  th:last-child{
+    @apply border-r;
+  }
+  td {
+    @apply px-1 py-1 max-[699px]:py-1 border-b border-l border-[#adbad0] border-solid text-[13px] max-[699px]:text-[13px] truncate;
+  }
+  td:last-child{
+    @apply border-r;
+  }
+  /* tr{
+    @apply hover:bg-[#f4f5f6] hover:text-[#000];
+  } */
+  
+}
+@media print {
+  html, body {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  #your-print-container-id {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  table {
+    page-break-inside: auto;
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  thead {
+    display: table-header-group;
+    background-color:#fff;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  td, th {
+    padding: 4px;
+    border-left: 1px solid #acacac;
+    border-top: 1px solid #acacac;
+    border-bottom: 1px solid #acacac;
+  }
+  th:last-child{
+    border-right: 1px solid #acacac;
+  }
+  td:last-child{
+    border-right: 1px solid #acacac;    
+  }
+
+  body {
+    margin: 0;
+    -webkit-print-color-adjust: exact;
+  }
+    /* .print\:table {
+    display: table !important;
+  }
+  .print\:table-header-group {
+    display: table-header-group !important;
+  }
+  .print\:break-inside-avoid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  } */
+}
+/* @media print {
+  .print\:table {
+    display: table !important;
+  }
+  .print\:table-header-group {
+    display: table-header-group !important;
+  }
+  .print\:break-inside-avoid {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+} */
+
+.link {
+  @apply p-2.5 flex rounded-md gap-6 items-center md:cursor-pointer cursor-default duration-300 font-medium;
+}
+.active {
+  @apply bg-blue-100 text-blue-600;
+}
+.ulheightfitct {
+  @apply h-fit;
+}
+.ulmenu {
+  @apply bg-[#fff] absolute w-96 max-[500px]:w-[90%] h-auto top-[0px] bottom-0 py-0 duration-200 overflow-y-auto shadow-2xl shadow-[#4d4d4d];
+}
+.btnmenuhome {
+  @apply flex text-2xl mr-3 w-8 h-8 items-center justify-center cursor-pointer;
+  /* border-[#01942c] */
+}
+.limenu {
+  @apply border-b-[1px] border-[#d8daf2];
+}
+.limenu2 {
+  @apply border-b-[1px] pl-2 border-[#d8daf2] hover:bg-[#f5f5f5];
+}
+.amenu {
+  @apply flex w-full py-3 px-2 text-[13px] text-[#000d85] hover:text-[#0019ff] hover:bg-[#f5f5f5] cursor-pointer;
+}
+.amenu2 {
+  @apply flex w-full py-1 px-2 text-[13px] text-[#000d85] hover:text-[#0019ff] cursor-pointer;
+}
+.lititlemenu {
+  @apply mt-0 h-8 w-full flex px-2 items-center cursor-pointer bg-[#d2fad2] text-[#005c00];
+}
+.ptitlemenu {
+  @apply text-[14px] underline underline-offset-1;
+}
+/* .amenumd{
+  @apply py-1 px-1 inline-block text-[13px] text-[#00109e] hover:text-[#0019ff] md:cursor-pointer;
+} */
+.liheadmenu {
+  @apply flex w-full h-7 px-1 items-center border-b-[1px] border-[#ededed];
+}
+.pheadmenu {
+  @apply text-[13px] text-[#a09f9f];
+}
+.divbutonH {
+  @apply flex w-7 h-7 mx-1 items-center justify-center rounded-sm cursor-pointer mb-1;
+}
+.divbutonAct {
+  @apply flex w-12 h-7 mx-1 items-center justify-center rounded-sm cursor-pointer;
+}
+.divbutonHSM {
+  @apply flex w-5 h-5 mx-1 items-center justify-center rounded-sm cursor-pointer;
+}
+.divbtnFilterH {
+  @apply flex w-7 h-7 mx-1 items-center justify-center rounded-sm border-[1px] border-[#000] ml-auto cursor-pointer;
+}
+.pbutonH {
+  @apply text-[14px] text-[#fff] font-medium;
+}
+.divSearchH {
+  @apply flex w-72 max-md:w-28 mx-1 items-center rounded-sm border-b border-[#BABABA] py-[2px];
+}
+.divSearchH2 {
+  @apply flex mx-1 items-center rounded-sm border-b-[1px] border-[#BABABA];
+}
+.divSearchH22 {
+  @apply flex mx-1  w-72 max-md:w-28 items-center rounded-sm border-b-[1px] border-[#BABABA] py-[2px];
+}
+.divSearchH3 {
+  @apply flex mx-1 items-center rounded-sm border-b-[1px] border-[#3590d2];
+}
+.divPagination {
+  @apply flex h-7 mx-1 items-center border-b border-t border-[#3590d2];
+}
+.pPagination {
+  @apply text-[13px] text-[#000] font-medium px-2;
+}
+.divbutonPag {
+  @apply flex w-7 h-7 items-center justify-center rounded-sm;
+}
+.modal {
+  @apply justify-center items-center flex overflow-x-hidden overflow-y-hidden fixed inset-0 z-50 outline-none focus:outline-none;
+}
+.modaldiv3 {
+  @apply border-0 rounded-[4px] shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none;
+}
+.modaldiv2 {
+  @apply relative w-auto my-6 mx-auto min-w-[400px];
+}
+.modaldiv2_2 {
+  @apply relative w-auto my-0 mx-auto min-w-[400px];
+}
+.modalwidth {
+  @apply relative my-6 mx-auto px-6 min-w-[400px];
+}
+.headerModal0 {
+  @apply flex items-center justify-center px-3 py-2 border-b border-solid border-[#dddeeb] rounded-t;
+}
+.headerModal {
+  @apply flex items-start justify-between p-3 border-b border-solid border-[#dddeeb] rounded-t;
+}
+.bodyModal0 {
+  @apply relative p-3 flex-auto min-h-20 max-h-[calc(100vh-120px)] min-w-[300px] overflow-x-auto text-justify text-[#000] text-[14px];
+}
+.bodyModal {
+  @apply relative p-3 flex-auto min-h-20 max-h-[calc(100vh-120px)] min-w-[300px] overflow-x-auto text-justify text-[#000] text-[14px];
+}
+.bodyModalhideFooter {
+  @apply relative p-3 flex-auto min-h-20 max-h-[calc(100vh-70px)] min-w-[300px] overflow-x-auto text-justify text-[#000] text-[14px];
+}
+.bodyModal2 {
+  @apply relative flex-auto min-h-12 max-h-[calc(100vh-120px)] overflow-x-auto text-justify text-[#000] text-[14px] py-3;
+}
+.footerModal0 {
+  @apply flex items-center justify-end px-4 py-1 border-t border-solid border-[#dddeeb] rounded-t;
+}
+.footerModal {
+  @apply flex items-center justify-end px-4 py-2 border-t border-solid border-[#dddeeb] rounded-t;
+}
+.btnCloseModal {
+  @apply flex p-1 ml-auto items-center justify-center border-0 text-black float-right text-3xl leading-none font-semibold outline-none rounded-md focus:outline-none hover:bg-gray-200;
+}
+.trSelect > td {
+  @apply bg-[#0019a6] text-[#fff] fill-white;
+}
+.trSelect > td > svg {
+  @apply fill-white;
+}
+.trSelectGreen {
+  @apply bg-[#e5ffe4];
+}
+.trSelectExisted {
+  @apply bg-[#cdd1cd];
+}
+.trSt2 {
+  @apply bg-yellow-50 text-blue-800;
+}
+.trSt4 {
+  @apply bg-[#ccfcff] text-blue-800;
+}
+.trSt3 {
+  @apply bg-lime-100 text-blue-800;
+}
+.trSt5,
+.trSt100 {
+  @apply bg-green-200 text-blue-800;
+}
+.trSt6 {
+  @apply bg-teal-100 text-blue-800;
+}
+.trDeleted {
+  @apply bg-gray-400 text-red-900;
+}
+.trDeleted > td > svg {
+  @apply fill-red-900;
+}
+.trBlocked {
+  @apply bg-gray-300 text-gray-500;
+}
+.trBlocked > td > svg{
+  @apply fill-gray-500;
+}
+
+.BoxSt2 {    
+  @apply bg-yellow-50 text-blue-800;
+}
+.BoxSt404 {
+  @apply bg-gray-400 text-red-900;
+}
+.BoxSt4 {
+  @apply bg-[#ccfcff] text-blue-800;
+}
+.BoxSt3 {
+  @apply bg-lime-100 text-blue-800;
+}
+.BoxSt6 {
+  @apply bg-teal-100 text-blue-800;
+}
+.BoxSt104,.BoxSt404 {
+  @apply bg-gray-400 text-red-900;
+}
+.BoxSt105 {
+  @apply bg-[#dac5b6] text-orange-400;
+}
+.BoxSt5,
+.BoxSt100 {
+  @apply bg-green-200 text-blue-800;
+}
+.trSt5 > td > svg, .trSt100 > td > svg, .trSt2 > td > svg, .trSt3 > td > svg, .trSt4 > td > svg, .trSt6 > td > svg{
+  @apply fill-blue-800;
+}
+
+.trparentmenu > td {
+  @apply font-semibold;
+}
+.tdchilmenu3 {
+  @apply pl-3;
+}
+.tdchilmenu4 {
+  @apply pl-5;
+}
+.input1 {
+  @apply appearance-none border-0 rounded-md w-full py-1 px-1 font-normal text-[13px] outline-0;
+}
+.input2 {
+  @apply appearance-none border-0 rounded w-[95%] py-1 px-1 font-normal text-[13px] outline-0;
+}
+.input3 {
+  @apply appearance-none border-0 rounded w-full py-1 px-1 font-semibold text-[14px] outline-0;
+}
+.input4 {
+  @apply appearance-none border-0 rounded w-full py-1 px-1 font-bold text-[14px] outline-0;
+}
+.input0 {
+  @apply appearance-none border-0 rounded w-full py-1 px-1 font-semibold outline-0;
+}
+.inputnoborder {
+  @apply appearance-none w-full py-1 px-1 font-normal outline-0;
+}
+
+
+.divBoxHouse {
+  @apply flex items-center justify-center h-11 w-11 p-1 mr-1 my-1 bg-[#fff] border border-[#abd5f9] hover:bg-[#c0e0fd] rounded-md cursor-pointer;
+}
+.tdYellowRed {
+  @apply text-red-600 bg-yellow-200;
+}
+.bg2Light2 {
+  @apply text-red-600 bg-yellow-200;
+}
+.bg2Light1 {
+  @apply text-black bg-[#edf6ff];
+}
+.rowStt4 {
+  @apply bg-[#feffe3] text-[#004040];
+}
+
+.rowStt3 {
+  @apply bg-[#feffe3] text-[#004000];
+}
+
+.rowStt5 {
+  @apply bg-[#feffe3] text-[#404000];
+}
+
+.rowStt6 {
+  @apply bg-[#feffe3] text-[#804040];
+}
+
+.rowStt7 {
+  @apply bg-[#feffe3] text-[#400000];
+}
+
+.rowStt8 {
+  @apply bg-[#feffe3] text-[#800000];
+}
+
+.rowStt9 {
+  @apply bg-[#feffe3] text-[#00C000];
+}
+
+.row192-192-255_64-64-0 {
+  @apply bg-[#C0C0FF] text-[#404000];
+}
+
+.colnowrap{
+  @apply whitespace-nowrap text-ellipsis overflow-hidden;
+}
+
+.div1 {
+  @apply flex md:items-end mb-2 w-1/2 min-[1100px]:w-1/4 max-[799px]:w-full;
+}
+
+.divtitle1{
+  @apply flex w-1/3 max-[799px]:w-1/6 max-[599px]:w-full;
+}
+
+.divinputstyle1{
+  @apply flex w-2/3 max-[799px]:w-5/6 max-[599px]:w-full;
+}
+
+.inputstyle1{
+  @apply text-[13px] block mb-1 md:mb-0 pr-3 border-[#d6d6d6] border-b pl-1 min-h-8 content-end w-full;
+}
+.dv0{
+  @apply flex items-center mb-[2px] w-full;
+}
+.divinputstyle2{
+  @apply flex w-3/4 px-1 max-[599px]:w-full;
+}
+
+.inputstyle2{
+  @apply appearance-none w-full py-1 px-1 outline-0 border-[#d6d6d6] border-b focus:border-[#8ad3fb] focus:border-[2px];
+}
+.divtitle2{
+  @apply flex w-1/4 px-1 max-[599px]:w-full;
+}
+.div2{
+  @apply flex flex-row flex-wrap md:items-end mb-4 w-full;
+}
+.div21{
+  @apply flex flex-row flex-wrap md:items-end mb-2 w-full;
+}
+.div3{
+  @apply flex items-end w-1/2 min-[1100px]:w-1/4 max-[799px]:w-full;
+}
+
+.div4 {
+  @apply flex md:items-end mb-2 w-1/4 max-[1199px]:w-1/3 max-[799px]:w-1/2 max-[499px]:w-full;
+}
+.div5 {
+  @apply flex md:items-end mb-2 w-1/3 max-[799px]:w-1/2 max-[499px]:w-full;
+}
+.div111 {
+  @apply flex md:items-end mb-2 w-1/2 max-[599px]:w-full;
+}
+
+.divinputstyle3{
+  @apply flex w-2/3 px-1 max-[599px]:w-full;
+}
+.divtitle3{
+  @apply flex w-1/3 pl-1 max-[599px]:w-full;
+}
+
+.divtitle1_2{
+  @apply flex w-1/2 pl-1 max-[599px]:w-full;
+}
+.divinputstyle1_2{
+  @apply flex w-1/2 pl-1 max-[599px]:w-full;
+}
+
+.trpl1-td > td{
+  @apply pl-2;
+}
+.trpl2-td > td{
+  @apply pl-4;
+}
+.trpl3-td > td{
+  @apply pl-6;
+}
+.trpl4-td > td{
+  @apply pl-8;
+}
+.trpl5-td > td{
+  @apply pl-10;
+}
+
+.divclassTR{
+  @apply flex flex-row w-full h-8 justify-center items-center;
+}
+
+.divclassTH{
+  @apply flex flex-row justify-center items-center text-center h-full p-1 text-[13px] font-bold truncate bg-[#edf6ff] border-[#b4c2d9] border-solid border-collapse;
+}
+
+.divclassTD{
+  @apply flex flex-row h-full p-1 text-[13px] truncate border-[#b4c2d9] border-solid border-collapse;
+}

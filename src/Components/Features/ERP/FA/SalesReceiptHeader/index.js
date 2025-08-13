@@ -1,0 +1,4 @@
+import SalesReceiptHeaderUpdateRow from "./SalesReceiptHeaderUpdateRow";
+import SalesReceiptHeaderAddNewRow from "./SalesReceiptHeaderAddNewRow";
+import SalesReceiptHeaderDeleteRow from "./SalesReceiptHeaderDeleteRow";
+export{SalesReceiptHeaderUpdateRow,SalesReceiptHeaderAddNewRow,SalesReceiptHeaderDeleteRow}
